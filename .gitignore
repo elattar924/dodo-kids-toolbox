@@ -10,6 +10,10 @@ Video_Automation/output/
 *.mp4
 *.mov
 
+# allow the render input clip (see Video_Automation/README.md)
+!Video_Automation/input/
+!Video_Automation/input/*.mp4
+
 # models and caches
 models/
 .cache/

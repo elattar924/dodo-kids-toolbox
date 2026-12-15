@@ -18,3 +18,7 @@ bash Video_Automation/ffmpeg/add_subtitles.sh input.mp4 subtitles/take.ar.srt ou
 
 ## التشغيل من GitHub
 Actions ثم **Render video**.
+
+## ملف الفيديو الأصلي
+قبل تشغيل **Render video** حط مقطعك في `Video_Automation/input/main.mp4`.
+هذا المجلد مستثنى من قاعدة تجاهل mp4، لكن لا ترفع مقاطع كبيرة (فوق 50 ميجا) إلى GitHub.
