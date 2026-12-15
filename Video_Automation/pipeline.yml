@@ -1,0 +1,21 @@
+# وصف مشروع الفيديو / video project manifest
+# عدّل القيم ثم شغّل: Actions -> Render video
+project: dodo-episode
+video:
+  source: Video_Automation/input/main.mp4
+  resolution: 1920x1080
+  fps: 30
+audio:
+  voice: Audio/voice/take.wav
+  music: Audio/music/bed.mp3
+  music_volume: 0.12
+subtitles:
+  file: Video_Automation/subtitles/take.ar.srt
+  burn_in: true
+  font: Visuals/fonts/Cairo-Bold.ttf
+  font_size: 22
+intro: Visuals/templates/intro.mp4
+outro: Visuals/templates/outro.mp4
+output:
+  name: dodo-episode.mp4
+  folder: Video_Automation/output

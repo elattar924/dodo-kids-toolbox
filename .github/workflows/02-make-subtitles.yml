@@ -1,0 +1,39 @@
+name: Make subtitles
+
+on:
+  workflow_dispatch:
+    inputs:
+      audio_path:
+        description: "Path to an audio file in the repo, e.g. Audio/voice/take.mp3"
+        required: true
+        default: "Audio/voice/take.mp3"
+      language:
+        description: "Language code, or auto"
+        required: true
+        default: "auto"
+
+jobs:
+  subtitles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install faster-whisper
+
+      - name: Transcribe
+        run: |
+          LANG_ARG=""
+          if [ "${{ inputs.language }}" != "auto" ]; then LANG_ARG="--language ${{ inputs.language }}"; fi
+          python Scripts/01_transcribe.py "${{ inputs.audio_path }}" --model small $LANG_ARG
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: subtitles
+          path: Video_Automation/subtitles/*.srt
+          if-no-files-found: error
